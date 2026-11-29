@@ -444,7 +444,7 @@ function renderUptime(startedAt){
   const card=document.getElementById('sessionCard');
   if(!card)return;
   const started=Number(startedAt);
-  card.innerHTML='<div class="uptime-label">INSTANCE UPTIME</div><div class="uptime-value" id="relayUptime">--:--:--:--</div><div class="uptime-caption">DAYS : HOURS : MINUTES : SECONDS</div>';
+  card.innerHTML='<div class="uptime-label">RELAY UPTIME</div><div class="uptime-value" id="relayUptime">--:--:--:--</div><div class="uptime-caption">INSTANCE • DAYS : HOURS : MINUTES : SECONDS</div>';
   const value=document.getElementById('relayUptime');
   if(!Number.isFinite(started)||started<=0){
     value.textContent='UNAVAILABLE';
