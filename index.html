@@ -134,18 +134,10 @@ body{min-height:100vh;min-height:100dvh}
 .sbadge.chained{background:rgba(245,158,11,.08);color:var(--gold);border:1px solid rgba(245,158,11,.25);box-shadow:0 0 8px rgba(245,158,11,.15)}
 .sbadge.chained .sdot{background:var(--gold);box-shadow:0 0 5px var(--gold)}
 
-.session-card{transition:all .4s ease;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.dash-timer-container{position:relative;width:140px;height:140px;margin:10px auto}
-.dash-timer-svg{transform:rotate(-90deg);width:100%;height:100%}
-.dash-timer-bg{fill:none;stroke:rgba(255,255,255,0.04);stroke-width:4}
-.dash-timer-fill{fill:none;stroke:url(#dashTimerGrad);stroke-width:5;stroke-linecap:round;stroke-dasharray:377;stroke-dashoffset:377;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px var(--glow-flame))}
-.dash-timer-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
-.dash-timer-label{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.dash-timer-main{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--gold);text-shadow:0 0 10px var(--glow-flame);margin:2px 0;letter-spacing:0.5px}
-.dash-timer-main.warn{color:var(--orange);text-shadow:0 0 10px var(--glow-flame)}
-.dash-timer-main.crit{color:var(--red);text-shadow:0 0 10px rgba(239,68,68,0.5)}
-.dash-timer-sub{font-size:8px;color:var(--muted)}
-.dash-timer-sub.glow{color:var(--gold);text-shadow:0 0 6px var(--glow-gold)}
+.session-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:14px 12px;min-height:104px}
+.uptime-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.uptime-value{font-family:'Orbitron',sans-serif;font-size:clamp(18px,5vw,24px);font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--cyan);text-shadow:0 0 10px var(--glow-c)}
+.uptime-caption{font-size:8px;letter-spacing:1px;color:var(--muted)}
 
 .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .flabel{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:3px;text-shadow:0 0 8px var(--glow-gold)}
@@ -242,7 +234,6 @@ body{min-height:100vh;min-height:100dvh}
 </head>
 <body>
 
-<svg style="position:absolute;width:0;height:0"><defs><linearGradient id="dashTimerGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs></svg>
 
 <!-- LANDING SCREEN -->
 <div class="gateway-overlay" id="landingScreen">
@@ -365,9 +356,9 @@ body{min-height:100vh;min-height:100dvh}
   <div class="info-drawer-section" onclick="toggleInfoSection('changelogs')">Changelogs <span id="changelogsArrow">▶</span></div>
   <div class="info-drawer-item" id="changelogs">
     <div class="info-drawer-section" onclick="toggleInfoSection('v13')" style="font-size:10px;border:none;padding:4px 0">v1.3 — Flame & Hybrid UI <span id="v13Arrow">▶</span></div>
-    <div class="info-drawer-item" id="v13"><strong>New Features:</strong><br>• Hybrid gradient text effects (landing, loading, gateway, verified)<br>• Flame-themed color combinations (deep red, orange, gold, white hot)<br>• Animated loading dots with flame glow (red → orange → yellow)<br>• Color-coded boot sequence lines (purple, red, flame, yellow-red, green-white)<br>• ACCESS VERIFIED screen with full flame effects<br>• Pulsing star with white hot flash<br><br><strong>Improvements:</strong><br>• Enhanced PLAY button with breathing pulse animation<br>• Shimmering header subtitle (white, cyan, gold, pink, purple)<br>• Colored dashboard labels (Address cyan, SNI purple, Created blue, Expires gold)<br>• Q&A Gateway title/subtitle with hybrid gradients<br>• Timer labels with colored glow effects<br>• Feature cards with matching color accents</div>
+    <div class="info-drawer-item" id="v13"><strong>New Features:</strong><br>• Hybrid gradient text effects (landing, loading, landing, loading, verified)<br>• Flame-themed color combinations (deep red, orange, gold, white hot)<br>• Animated loading dots with flame glow (red → orange → yellow)<br>• Color-coded boot sequence lines (purple, red, flame, yellow-red, green-white)<br>• ACCESS VERIFIED screen with full flame effects<br>• Pulsing star with white hot flash<br><br><strong>Improvements:</strong><br>• Enhanced PLAY button with breathing pulse animation<br>• Shimmering header subtitle (white, cyan, gold, pink, purple)<br>• Colored dashboard labels (Address cyan, SNI purple, Created blue, Expires gold)<br>• Timer labels with colored glow effects<br>• Feature cards with matching color accents</div>
     <div class="info-drawer-section" onclick="toggleInfoSection('v12')" style="font-size:10px;border:none;padding:4px 0">v1.2 — Infinity Build <span id="v12Arrow">▶</span></div>
-    <div class="info-drawer-item" id="v12"><strong>New Features:</strong><br>• Landing screen with PLAY button<br>• Loading animation with boot sequence<br>• Q&A Access Gateway (3 questions, 45-question pool)<br>• Flame particle effect on verified access<br>• Connection Info card (auto-detect flag, country, city, ISP, IP)<br>• Visitor counter<br>• Info drawer with About & License<br>• Floating music player with playlist<br>• Circular progress timer<br><br><strong>Improvements:</strong><br>• Faster loading times (10s total)<br>• Improved ping test display with color-coded status<br>• Transparent card design<br>• Performance and stability improvements</div>
+    <div class="info-drawer-item" id="v12"><strong>New Features:</strong><br>• Landing screen with PLAY button<br>• Loading animation with boot sequence<br>• Flame particle effect on verified access<br>• Connection Info card (auto-detect flag, country, city, ISP, IP)<br>• Visitor counter<br>• Info drawer with About & License<br>• Floating music player with playlist<br>• Circular progress timer<br><br><strong>Improvements:</strong><br>• Faster loading times (10s total)<br>• Improved ping test display with color-coded status<br>• Transparent card design<br>• Performance and stability improvements</div>
     <div class="info-drawer-section" onclick="toggleInfoSection('v11')" style="font-size:10px;border:none;padding:4px 0">v1.1 — UI & Features Update <span id="v11Arrow">▶</span></div>
     <div class="info-drawer-item" id="v11">• Redesigned dashboard layout (mobile-first)<br>• QR code generation for VLESS config<br>• Feature badges (Unlimited, High Speed, Encrypted)<br>• Expanded Address & SNI domain options<br>• Improved footer design with infinity symbol<br>• Copy button with confirmation feedback</div>
     <div class="info-drawer-section" onclick="toggleInfoSection('v10')" style="font-size:10px;border:none;padding:4px 0">v1.0 — Initial Release <span id="v10Arrow">▶</span></div>
@@ -383,7 +374,7 @@ body{min-height:100vh;min-height:100dvh}
 <div class="modal-bg" id="qrBg" onclick="closeQR()"><div class="modal" onclick="event.stopPropagation()"><div class="mtitle">📱 SCAN QR CODE</div><img id="qrImg" width="180" height="180" alt="QR" style="display:block;margin:0 auto;border-radius:8px"><br><button class="mclose" onclick="closeQR()">CLOSE</button></div></div>
 
 <script>
-const DUR=5*3600+15*60,SK='gj_s';
+
 let rt={uuid:'',path:'',pointed:false},vlink='',revealed=false;
 let curA='firebase-settings.crashlytics.com',curS='';
 let pingInterval=null;
@@ -447,17 +438,35 @@ function stopFlameEffect(){flameActive=false;flameCanvas.style.display='none';if
 // DASHBOARD INIT
 function initDashboard(){showMusicPlayer();loadRT();startAutoPing();fetchClientInfo();updateVisitorCount();document.getElementById('infoBtn').style.display='flex'}
 
-// TIMER
-let st=parseInt(localStorage.getItem(SK)||0);if(!st){st=Date.now();localStorage.setItem(SK,st)}
-const hasTimer=!!st;const dep=new Date(st),exp=new Date(st+DUR*1000);
-function renderSessionCard(){const card=document.getElementById('sessionCard');if(!card)return;const ct=dep.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(hasTimer){card.innerHTML='<div class="clabel" style="width:100%">⛅ Cloud Run Environment</div><div class="dash-timer-container"><svg class="dash-timer-svg" viewBox="0 0 130 130"><circle class="dash-timer-bg" cx="65" cy="65" r="60"></circle><circle id="dashTimerFill" class="dash-timer-fill" cx="65" cy="65" r="60"></circle></svg><div class="dash-timer-content"><div class="dash-timer-label" style="color:#60a5fa;text-shadow:0 0 8px rgba(96,165,250,0.5)">🚀 Created</div><div class="dash-timer-sub">'+ct+'</div><div class="dash-timer-main" id="cdown">05:15:00</div><div class="dash-timer-label" style="color:#f59e0b;text-shadow:0 0 8px rgba(245,158,11,0.5)">⏰ Expires</div><div class="dash-timer-sub glow" id="expiresAt">--:--</div></div></div><div class="dash-timer-sub" style="letter-spacing:1px;text-transform:uppercase;margin-top:2px;font-size:9px;color:#f97316;text-shadow:0 0 6px rgba(249,115,22,0.4)">⏳ Temporary Instance</div>';setTimeout(()=>{const el=document.getElementById('expiresAt');if(el)el.textContent=exp.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});tickTimer()},0);setInterval(tickTimer,1000)}else{card.innerHTML='<div class="clabel" style="width:100%">⛅ Cloud Run Environment</div><div class="dash-timer-container"><svg class="dash-timer-svg" viewBox="0 0 130 130"><circle class="dash-timer-bg" cx="65" cy="65" r="60"></circle><circle class="dash-timer-fill" cx="65" cy="65" r="60" style="stroke-dashoffset:0"></circle></svg><div class="dash-timer-content"><div class="dash-timer-label" style="color:#60a5fa;text-shadow:0 0 8px rgba(96,165,250,0.5)">🚀 Created</div><div class="dash-timer-sub">'+ct+'</div><div class="dash-timer-main" style="font-size:26px;font-weight:900;color:var(--gold)">∞</div><div class="dash-timer-label" style="color:#f59e0b;text-shadow:0 0 8px rgba(245,158,11,0.5)">🔥 Runtime</div><div class="dash-timer-sub">Unlimited Void</div></div></div><div class="dash-timer-sub" style="letter-spacing:1px;text-transform:uppercase;margin-top:2px;font-size:9px;color:#f97316;text-shadow:0 0 6px rgba(249,115,22,0.4)">♾️ Expiry: Infinity Void</div>'}}
-function tickTimer(){const rem=Math.max(0,DUR-Math.floor((Date.now()-st)/1000));const h=Math.floor(rem/3600),m=Math.floor((rem%3600)/60),s=rem%60;const el=document.getElementById('cdown'),circleFill=document.getElementById('dashTimerFill');if(!el)return;el.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');const pct=(rem/DUR)*100;el.className='dash-timer-main'+(pct<15?' crit':pct<30?' warn':'');if(circleFill){const circumference=2*Math.PI*60;circleFill.style.strokeDashoffset=circumference-((pct/100)*circumference)}}
-renderSessionCard();
+// INSTANCE UPTIME
+let uptimeInterval=null;
+function renderUptime(startedAt){
+  const card=document.getElementById('sessionCard');
+  if(!card)return;
+  const started=Number(startedAt);
+  card.innerHTML='<div class="uptime-label">INSTANCE UPTIME</div><div class="uptime-value" id="relayUptime">--:--:--:--</div><div class="uptime-caption">DAYS : HOURS : MINUTES : SECONDS</div>';
+  const value=document.getElementById('relayUptime');
+  if(!Number.isFinite(started)||started<=0){
+    value.textContent='UNAVAILABLE';
+    return;
+  }
+  const update=()=>{
+    const elapsed=Math.max(0,Math.floor(Date.now()/1000)-started);
+    const days=Math.floor(elapsed/86400);
+    const hours=Math.floor((elapsed%86400)/3600);
+    const minutes=Math.floor((elapsed%3600)/60);
+    const seconds=elapsed%60;
+    value.textContent=[days,hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');
+  };
+  if(uptimeInterval)clearInterval(uptimeInterval);
+  update();
+  uptimeInterval=setInterval(update,1000);
+}
 
 async function fetchClientInfo(){try{const r=await fetch('https://api.ipify.org?format=json');const d=await r.json();document.getElementById('clientIP').textContent=d.ip;const gr=await fetch('https://ipapi.co/'+d.ip+'/json/');const gd=await gr.json();if(gd.country){const cc=gd.country.toLowerCase();document.getElementById('clientFlag').innerHTML='<img src="https://flagcdn.com/24x18/'+cc+'.png" alt="flag" style="width:18px;height:13px;border-radius:2px;object-fit:cover;display:inline-block;vertical-align:middle;margin-right:3px">'}if(gd.country_name)document.getElementById('clientCountry').textContent=gd.country_name;if(gd.city)document.getElementById('clientCity').textContent=gd.city+', '+gd.region}catch(e){}}
 function updateVisitorCount(){let v=parseInt(localStorage.getItem('gojoVisits')||0);v++;localStorage.setItem('gojoVisits',v);document.getElementById('visitCount').textContent=v}
 
-async function loadRT(){try{const r=await fetch('/runtime.json');rt=await r.json();if(rt.pointed){document.getElementById('chainBadge').style.display='flex';document.getElementById('relayLabel').style.display='flex';document.getElementById('relayLabel').innerHTML='<span style="font-weight:600;background:linear-gradient(90deg,#22c55e,#f59e0b,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent">⚡ Relay: Private</span>';document.getElementById('relayStatus').innerHTML='Cloud Relay: <span style="font-weight:700;background:linear-gradient(90deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Active</span>'}buildLink();doPing()}catch(e){setTimeout(loadRT,2000)}}
+async function loadRT(){try{const r=await fetch('/runtime.json');rt=await r.json();renderUptime(rt.started_at);if(rt.pointed){document.getElementById('chainBadge').style.display='flex';document.getElementById('relayLabel').style.display='flex';document.getElementById('relayLabel').innerHTML='<span style="font-weight:600;background:linear-gradient(90deg,#22c55e,#f59e0b,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent">⚡ Relay: Private</span>';document.getElementById('relayStatus').innerHTML='Cloud Relay: <span style="font-weight:700;background:linear-gradient(90deg,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Active</span>'}buildLink();doPing()}catch(e){setTimeout(loadRT,2000)}}
 function buildLink(){const h=window.location.host;const sniPart=curS?'&sni='+curS:'';vlink='vless://'+rt.uuid+'@'+curA+':443?encryption=none&security=tls'+sniPart+'&type=ws&host='+h+'&path='+encodeURIComponent(rt.path)+'#Gojo-Relay';if(revealed)document.getElementById('vtxt').textContent=vlink}
 function toggleShow(){revealed=!revealed;const el=document.getElementById('vtxt'),btn=document.getElementById('showBtn');if(revealed){el.textContent=vlink;el.classList.add('rev');btn.textContent='Hide'}else{el.innerHTML='vless://⚡<span class="blink-eye">👀</span>⚡•-••••-•<span class="tease">🤪🖕</span>-••••-••<span class="smile">😁🤞</span>••••@...';el.classList.remove('rev');btn.textContent='Show'}}
 function toggleCI(id){const el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block'}
