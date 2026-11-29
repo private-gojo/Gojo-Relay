@@ -126,12 +126,14 @@ fi
 # Written for nginx (/runtime.json endpoint) and sub_server.py to read
 # =========================
 
+STARTED_AT=$(date +%s)
 cat > /etc/xray/runtime.json <<EOF
 {
   "uuid": "${GOJO_UUID}",
   "path": "${GOJO_FULL_PATH}",
   "pointed": $([ -n "$GOJO_IP" ] && echo "true" || echo "false"),
-  "server_ip": "${SERVER_IP}"
+  "server_ip": "${SERVER_IP}",
+  "started_at": ${STARTED_AT}
 }
 EOF
 
